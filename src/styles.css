@@ -1,26 +1,26 @@
 :root {
-  --bg-page: #f5f3ff;
+  --bg-page: #f4f7fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3f0ff;
-  --bg-muted: #e9d5ff;
-  --text-primary: #1e1b4b;
-  --text-secondary: #475569;
+  --bg-subtle: #eef4fa;
+  --bg-muted: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
   --text-muted: #64748b;
-  --border: #ddd6fe;
-  --border-strong: #c4b5fd;
+  --border: #dbe4ef;
+  --border-strong: #cbd5e1;
 
-  --indigo: #6d28d9;
-  --indigo-soft: #ede9fe;
-  --emerald: #10b981;
+  --indigo: #2563eb;
+  --indigo-soft: #eff6ff;
+  --emerald: #059669;
   --emerald-soft: #ecfdf5;
-  --amber: #f59e0b;
+  --amber: #d97706;
   --amber-soft: #fffbeb;
-  --sky: #0ea5e9;
+  --sky: #0284c7;
   --sky-soft: #f0f9ff;
 
-  --shadow-sm: 0 1px 2px rgba(76, 29, 149, 0.05);
-  --shadow-md: 0 6px 20px -4px rgba(109, 40, 217, 0.09), 0 2px 6px -1px rgba(109, 40, 217, 0.04);
-  --shadow-lg: 0 20px 45px -12px rgba(76, 29, 149, 0.16);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px -4px rgba(37, 99, 235, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
   --radius: 16px;
   --radius-sm: 10px;
 }
@@ -32,12 +32,18 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: var(--bg-page);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #f4f7fb 0%, #f0fdf9 100%);
   color: var(--text-primary);
-  line-height: 1.55;
+  line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .proj-title, .brand-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 code, pre, .mono {
@@ -64,7 +70,7 @@ code, pre, .mono {
 .blob-1 {
   width: 480px;
   height: 480px;
-  background: #e9d5ff;
+  background: #dbeafe;
   top: -120px;
   left: -100px;
 }
@@ -72,7 +78,7 @@ code, pre, .mono {
 .blob-2 {
   width: 420px;
   height: 420px;
-  background: #ddd6fe;
+  background: #d1fae5;
   top: 20%;
   right: -120px;
   animation-delay: -6s;
@@ -81,7 +87,7 @@ code, pre, .mono {
 .blob-3 {
   width: 360px;
   height: 360px;
-  background: #ede9fe;
+  background: #fef3c7;
   bottom: -100px;
   left: 30%;
   animation-delay: -12s;
@@ -1285,27 +1291,19 @@ textarea {
 
 /* Inline Project Explanation & Guidance on Cards */
 .proj-summary {
-  font-size: 0.8rem;
-  color: #475569;
-  line-height: 1.45;
-  margin-bottom: 8px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.52;
+  margin-bottom: 10px;
 }
 
 .proj-hint {
-  font-size: 0.77rem;
-  color: #5b21b6;
-  background: #f5f3ff;
-  border-left: 3px solid #8b5cf6;
-  padding: 6px 9px;
+  font-size: 0.8rem;
+  color: #1e40af;
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  padding: 8px 10px;
   border-radius: 6px;
   margin-bottom: 10px;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.48;
 }

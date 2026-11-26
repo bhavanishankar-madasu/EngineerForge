@@ -117,6 +117,8 @@ export default function RoadmapTab({ state, collapsedLevels, onToggleLevel, onOp
                   const showUnderstanding = p.level === 1 || p.number === 1;
                   const starterUnderstanding = showUnderstanding && p.guidance
                     ? p.guidance.problemUnderstanding || p.guidance.thinkingBeforeCoding
+                    : p.understandingGuide
+                    ? p.understandingGuide.whyItMatters
                     : '';
 
                   return (
@@ -132,11 +134,11 @@ export default function RoadmapTab({ state, collapsedLevels, onToggleLevel, onOp
                         </div>
                         <div className="proj-title" style={{ margin: '8px 0 6px' }}>{p.title}</div>
                         <p className="proj-summary">
-                          <strong>Basic Idea:</strong> {p.problemStatement}
+                          <strong>Explanation:</strong> {p.problemStatement}
                         </p>
                         {starterUnderstanding && (
                           <div className="proj-hint">
-                            <strong>{p.level === 1 ? 'Understanding & Intuition:' : 'Understanding (Starter Project):'}</strong> {starterUnderstanding}
+                            <strong>{showUnderstanding ? 'Starter Understanding:' : 'Why It Matters:'}</strong> {starterUnderstanding}
                           </div>
                         )}
                         <div className="proj-type-row">
