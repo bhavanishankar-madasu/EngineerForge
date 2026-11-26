@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LEVELS } from '../data/roadmap.js';
 
-export default function OverviewTab({ state, onOpenProject, onJumpToLevel, onBrowseRoadmap }) {
+export default function OverviewTab({ state, totalHours, onOpenProject, onJumpToLevel, onBrowseRoadmap }) {
   const [tooltip, setTooltip] = useState(null);
 
   const allProjects = LEVELS.flatMap(l => l.projects);
@@ -175,8 +175,8 @@ export default function OverviewTab({ state, onOpenProject, onJumpToLevel, onBro
         <div className="stat-card animate-in" style={{ '--delay': '0.2s' }}>
           <div className="stat-icon stat-sky">⏱</div>
           <div>
-            <div className="stat-value">{state.totalHours} hrs</div>
-            <div className="stat-label">Logged Study Time</div>
+            <div className="stat-value">{totalHours} hrs</div>
+            <div className="stat-label">Auto-Tracked Study Time</div>
           </div>
         </div>
       </div>

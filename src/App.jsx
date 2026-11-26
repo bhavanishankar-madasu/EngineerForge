@@ -31,9 +31,41 @@ function defaultState() {
   return {
     projects,
     activity: {},
-    totalHours: 0,
+    dailyGoalHours: 3,
+    timerSecondsByDate: {},
     dailyChecklist: { date: todayISO(), checked: [] }
   };
+}
+
+const SLOT_MINUTES = {
+  2: { 'slot-1': 25, 'slot-2': 20, 'slot-3': 50, 'slot-4': 15, 'slot-5': 10 },
+  3: { 'slot-1': 40, 'slot-2': 30, 'slot-3': 70, 'slot-4': 25, 'slot-5': 15 }
+};
+
+export function computeTodayMinutes(state) {
+  const goal = state.dailyGoalHours === 2 ? 2 : 3;
+  const map = SLOT_MINUTES[goal];
+  const checkedMins = (state.dailyChecklist?.checked || []).reduce((s, id) => s + (map[id] || 0), 0);
+  const timerMins = Math.floor((state.timerSecondsByDate?.[todayISO()] || 0) / 60);
+  return Math.max(checkedMins, timerMins);
+}
+
+export function computeTotalHours(state) {
+  const taskHours = LEVELS.flatMap(l => l.projects).reduce((sum, p) => {
+    const ps = state.projects[p.id];
+    if (!ps || !p.tasks.length) return sum;
+    return sum + p.estimatedHours * (ps.completedTasks.length / p.tasks.length);
+  }, 0);
+
+  const timerHours =
+    Object.values(state.timerSecondsByDate || {}).reduce((s, sec) => s + sec, 0) / 3600;
+
+  const goal = state.dailyGoalHours === 2 ? 2 : 3;
+  const map = SLOT_MINUTES[goal];
+  const todayBlockHours =
+    (state.dailyChecklist?.checked || []).reduce((s, id) => s + (map[id] || 0), 0) / 60;
+
+  return Number((taskHours + Math.max(timerHours, todayBlockHours)).toFixed(1));
 }
 
 function loadState() {
@@ -101,15 +133,25 @@ export default function App() {
     [showToast]
   );
 
-  const handleLogSession = () => {
-    const key = todayISO();
-    setState(prev => ({
-      ...prev,
-      totalHours: prev.totalHours + 3,
-      activity: { ...prev.activity, [key]: (prev.activity[key] || 0) + 3 }
-    }));
-    celebrate('Logged 3h deep work session! Heatmap updated.');
+  const handleSetDailyGoal = hours => {
+    setState(prev => ({ ...prev, dailyGoalHours: hours }));
   };
+
+  const handleTimerTickSecond = useCallback(() => {
+    const key = todayISO();
+    setState(prev => {
+      const prevSec = prev.timerSecondsByDate?.[key] || 0;
+      const nextSec = prevSec + 1;
+      const shouldBumpActivity = nextSec % 900 === 0; // +1 activity every 15m focused
+      return {
+        ...prev,
+        timerSecondsByDate: { ...(prev.timerSecondsByDate || {}), [key]: nextSec },
+        activity: shouldBumpActivity
+          ? { ...prev.activity, [key]: (prev.activity[key] || 0) + 1 }
+          : prev.activity
+      };
+    });
+  }, []);
 
   const handleUpdateProject = (projectId, patch) => {
     const key = todayISO();
@@ -266,7 +308,8 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         streak={computeStreak(state.activity)}
-        onLogSession={handleLogSession}
+        todayMinutes={computeTodayMinutes(state)}
+        dailyGoalHours={state.dailyGoalHours === 2 ? 2 : 3}
         onExport={handleExport}
         onImport={handleImport}
       />
@@ -275,6 +318,7 @@ export default function App() {
         {activeTab === 'overview' && (
           <OverviewTab
             state={state}
+            totalHours={computeTotalHours(state)}
             onOpenProject={setDrawerProjectId}
             onJumpToLevel={handleJumpToLevel}
             onBrowseRoadmap={() => setActiveTab('roadmap')}
@@ -293,6 +337,10 @@ export default function App() {
         {activeTab === 'schedule' && (
           <ScheduleTab
             checkedSlots={state.dailyChecklist.checked}
+            dailyGoalHours={state.dailyGoalHours === 2 ? 2 : 3}
+            todayMinutes={computeTodayMinutes(state)}
+            onSetDailyGoal={handleSetDailyGoal}
+            onTimerTickSecond={handleTimerTickSecond}
             onToggleSlot={handleToggleSlot}
             onResetDaily={handleResetDaily}
             onCelebrate={celebrate}

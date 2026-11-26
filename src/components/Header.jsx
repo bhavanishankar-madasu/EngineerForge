@@ -4,10 +4,14 @@ export default function Header({
   activeTab,
   setActiveTab,
   streak,
-  onLogSession,
+  todayMinutes,
+  dailyGoalHours,
   onExport,
   onImport
 }) {
+  const hrs = Math.floor(todayMinutes / 60);
+  const mins = todayMinutes % 60;
+  const todayLabel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -50,7 +54,7 @@ export default function Header({
             role="tab"
             aria-selected={activeTab === 'schedule'}
           >
-            3h Daily Routine &amp; Career
+            {dailyGoalHours}h Daily Routine &amp; Career
           </button>
         </nav>
 
@@ -59,9 +63,9 @@ export default function Header({
             <span className="flame">🔥</span>
             <span>{streak}</span>d streak
           </div>
-          <button onClick={onLogSession} className="btn btn-primary btn-sm" title="Log today's 3-hour study session">
-            + Log 3h Today
-          </button>
+          <div className="badge-pill" title="Auto-calculated from focus timer & daily blocks">
+            ⏱ Today: {todayLabel} / {dailyGoalHours}h
+          </div>
           <div className="data-menu">
             <button onClick={onExport} className="btn btn-ghost btn-sm" title="Export progress JSON">
               Export
